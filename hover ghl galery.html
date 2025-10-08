@@ -1,0 +1,75 @@
+<!-- popupy is the class for the main container where you have all the elements in
+ image ,right and left icon,  -->
+
+ <!-- pop-pic is the css class for the image element  -->
+
+<!-- contoly is a column with two buttons in it  -->
+
+<!-- pic is the class of the images in the gallery -->
+
+<style>
+  .popupy:not(.active){
+  	display: none !important;
+  }
+  .popupy.active{
+  	position: fixed !important;
+    top: 0;
+    left: 0;
+    width: 100% !important;
+    height: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+  }
+  @media screen and (min-width: 700px){
+  	.pop-pic{
+      min-height: 80vh !important;
+      width: auto !Important;
+      max-height: 80vh !important;
+    }
+  }
+  
+</style>
+<script>
+document.addEventListener("DOMContentLoaded", ()=>{
+	let pics = document.querySelectorAll(".pic");
+  	let btns = document.querySelectorAll(".controly .btn-vp");
+  	let popup = document.querySelector(".popupy");
+  	let closeBtn = document.querySelector(".closeBtn");
+  	let popPic = document.querySelector(".pop-pic");
+  	let index = 0;
+  
+  	pics.forEach((pic, idx)=>{
+    	pic.addEventListener("click", ()=>{
+        	popPic.src=pic.src;
+          	updateClosePics(popPic, popPic.src);
+          	index = idx;
+          	popup.classList.add("active");
+        });
+    })
+  	btns.forEach((btn, id)=>{
+    	btn.addEventListener("click", ()=>{
+        	let op = id%2==0?-1:1;
+          	index = index+op<0?pics[pics.length]:index+op;
+          	popPic.src=pics[index].src;
+          	updateClosePics(popPic, popPic.src);
+        })
+    })
+  	closeBtn.addEventListener("click", closePopup)
+  	popup.addEventListener("click", (e) => {
+      if (!e.target.closest(".btn-vp") && !e.target.closest(".pop-pic")) {
+        closePopup();
+      }
+    });
+})
+  
+function updateClosePics(img, src){
+	let parent = img.parentNode;
+  	for (const child of parent.children){
+    	child.srcset = src;
+    }
+}
+function closePopup() {
+  document.querySelector(".popupy").classList.remove("active");
+}
+</script>

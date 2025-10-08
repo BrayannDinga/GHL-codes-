@@ -1,0 +1,63 @@
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const counters = document.querySelectorAll(
+    ".ghl-counter, .ghl-counter-plus, .ghl-counter-money, .ghl-counter-dollar, .ghl-counter-x"
+  );
+
+  counters.forEach(counter => {
+    let target = parseInt(counter.innerText.replace(/[^0-9]/g, "")); 
+    let count = 0;
+    let speed = target / 200; // adjust speed (smaller divisor = faster)
+
+    function updateCount() {
+      if (count < target) {
+        count += speed;
+        let display = "";
+
+        if (counter.classList.contains("ghl-counter-plus")) {
+          display = Math.floor(count) + "+";
+        } else if (counter.classList.contains("ghl-counter-money")) {
+          display = "$" + Math.floor(count) + "M";
+        } else if (counter.classList.contains("ghl-counter-dollar")) {
+          display = "$" + Math.floor(count);
+        } else if (counter.classList.contains("ghl-counter-x")) {
+          display = Math.floor(count) + "X";
+        } else {
+          display = Math.floor(count);
+        }
+
+        counter.innerText = display;
+        requestAnimationFrame(updateCount);
+      } else {
+        // Final exact value
+        if (counter.classList.contains("ghl-counter-plus")) {
+          counter.innerText = target + "+";
+        } else if (counter.classList.contains("ghl-counter-money")) {
+          counter.innerText = "$" + target + "M";
+        } else if (counter.classList.contains("ghl-counter-dollar")) {
+          counter.innerText = "$" + target;
+        } else if (counter.classList.contains("ghl-counter-x")) {
+          counter.innerText = target + "X";
+        } else {
+          counter.innerText = target;
+        }
+      }
+    }
+
+    // reset starting text
+    if (counter.classList.contains("ghl-counter-plus")) {
+      counter.innerText = "0+";
+    } else if (counter.classList.contains("ghl-counter-money")) {
+      counter.innerText = "$0M";
+    } else if (counter.classList.contains("ghl-counter-dollar")) {
+      counter.innerText = "$0";
+    } else if (counter.classList.contains("ghl-counter-x")) {
+      counter.innerText = "0X";
+    } else {
+      counter.innerText = "0";
+    }
+
+    updateCount();
+  });
+});
+</script>

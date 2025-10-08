@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Carousel</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* --- General Setup --- */
+body {
+    background-color: #f7f9fc00;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+h2 {
+    font-family: "Montserrat", sans-serif;
+    font-weight: bolder;
+    font-size: 50px;
+    line-height: 48px;
+    color: #032D60;
+    text-align: center;
+    margin-bottom: 50px;
+}
+/* --- Main Container & Title --- */
+.product-carousel-container {
+    width: 100%;
+    max-width: 1200px;
+}
+
+.product-carousel-container h2 {
+    font-size: 32px;
+    color: #032D60;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* --- Carousel Wrapper & Fading Edges --- */
+.carousel-wrapper {
+    position: relative;
+}
+
+/* Fading edge effect using pseudo-elements */
+.carousel-wrapper::before,
+.carousel-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50px;
+    z-index: 2;
+    pointer-events: none; /* Allows clicking through the fade */
+}
+
+.carousel-wrapper::before {
+    left: 0;
+    background: linear-gradient(to right, #f7f9fc, transparent);
+}
+
+.carousel-wrapper::after {
+    right: 0;
+    background: linear-gradient(to left, #f7f9fc, transparent);
+}
+
+
+/* --- Card Scroller --- */
+.card-scroller {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    overflow-x: auto;
+    /* Scrollbar will now be visible */
+}
+
+/* --- Individual Cards --- */
+.product-card {
+    flex: 0 0 280px; /* Prevents cards from shrinking/growing */
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden; /* Keeps the top border contained */
+}
+
+.product-card h3 {
+    margin: 10px 0;
+    font-size: 22px;
+    color: #032D60;
+    font-weight: bold;
+    text-align: left;
+}
+
+.product-card p {
+    font-size: 15px;
+    color: #333;
+    line-height: 1.6;
+    flex-grow: 1; /* Pushes the 'Learn more' link to the bottom */
+}
+
+.product-card a {
+    color:  #032D60;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 20px;
+    text-decoration: underline;
+}
+
+.card-border {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+}
+/* Border Color Variations */
+.border-purple { background-color: #D17DFE; }
+.border-lightblue { background-color: #BEC7F6; }
+.border-orange { background-color: #FE9339; }
+.border-red { background-color: #FF784F; }
+.border-blue { background-color: #90D0FE; }
+.border-darkblue { background-color: #BEC7F6; }
+.border-darkpurple { background-color: #6A2872; }
+
+
+/* --- Scroll Buttons --- */
+.scroll-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    background-color: white;
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.3s, transform 0.3s;
+}
+.scroll-btn:hover {
+    transform: translateY(-50%) scale(1.1);
+}
+.scroll-btn svg {
+    stroke: #333;
+}
+.scroll-btn:disabled {
+    opacity: 0;
+    cursor: default;
+    pointer-events: none;
+}
+
+#scroll-left { left: -25px; }
+#scroll-right { right: -25px; }
+
+
+/* --- MOBILE VIEW --- */
+@media (max-width: 768px) {
+    .product-carousel-container h2 {
+        font-size: 24px;
+    }
+
+    .card-scroller {
+        /* This enables the one-at-a-time scrolling */
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth; /* Smooth scrolling for button clicks */
+        padding: 10px;
+    }
+    
+    .product-card {
+        flex-basis: 85%; /* Make each card take up most of the screen width */
+        scroll-snap-align: start; /* Snap to the start of the card */
+    }
+
+    /* Adjust button positions for mobile */
+    #scroll-left { left: 10px; }
+    #scroll-right { right: 10px; }
+
+    /* Adjust fading edges for mobile */
+    .carousel-wrapper::before,
+    .carousel-wrapper::after {
+        width: 20px;
+    }
+}
+    </style>
+
+</head>
+<body>
+
+<section class="product-carousel-container">
+    <h2>Extend the power of your K-12 Education solution with these related products.</h2>
+
+    <div class="carousel-wrapper">
+        <div class="card-scroller">
+            <div class="product-card">
+                <div class="card-border border-purple"></div>
+                <h3>Education Cloud</h3>
+                <p>Create the best K-12 experience for every student, parent, and staff for learner and institution success.</p>
+                <a href="#">Learn more</a>
+            </div>
+            <div class="product-card">
+                <div class="card-border border-lightblue"></div>
+                <h3>Einstein AI</h3>
+                <p>Create customizable, predictive, and generative AI experiences with trusted AI for institutions of all sizes.</p>
+                <a href="#">Learn more</a>
+            </div>
+            <div class="product-card">
+                <div class="card-border border-orange"></div>
+                <h3>Marketing Cloud</h3>
+                <p>Make every moment count with data-driven communications delivered throughout the learner lifecycle.</p>
+                <a href="#">Learn more</a>
+            </div>
+            <div class="product-card">
+                <div class="card-border border-red"></div>
+                <h3>Tableau</h3>
+                <p>Boost productivity and decision-making institution-wide with AI-powered analytics.</p>
+                <a href="#">Learn more</a>
+            </div>
+            <div class="product-card">
+                <div class="card-border border-blue"></div>
+                <h3>MuleSoft</h3>
+                <p>Integrate all your data, systems, or AI models to transform your institution and drive lifelong value.</p>
+                <a href="#">Learn more</a>
+            </div>
+            <div class="product-card">
+                <div class="card-border border-darkblue"></div>
+                <h3>Data Cloud</h3>
+                <p>Connect, harmonize, and activate data from any system into a complete view of every constituent.</p>
+                <a href="#">Learn more</a>
+            </div>
+            <div class="product-card">
+                <div class="card-border border-darkpurple"></div>
+                <h3>Slack</h3>
+                <p>Bring students, faculty, and staff together to collaborate and better engage from anywhere.</p>
+                <a href="#">Learn more</a>
+            </div>
+        </div>
+
+        <button id="scroll-left" class="scroll-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <button id="scroll-right" class="scroll-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+    </div>
+</section>
+
+
+</body>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+    const scroller = document.querySelector('.card-scroller');
+    const scrollLeftBtn = document.getElementById('scroll-left');
+    const scrollRightBtn = document.getElementById('scroll-right');
+
+    function updateButtonState() {
+        if (!scroller) return;
+
+        const scrollLeft = scroller.scrollLeft;
+        const maxScrollLeft = scroller.scrollWidth - scroller.clientWidth;
+
+        // Use a small tolerance for floating point inaccuracies
+        scrollLeftBtn.disabled = scrollLeft < 1;
+        scrollRightBtn.disabled = scrollLeft >= maxScrollLeft - 1;
+    }
+
+    // Scroll Right Button
+    scrollRightBtn.addEventListener('click', () => {
+        // For mobile snap, scroll by card width. For desktop, a portion of the container.
+        const scrollAmount = scroller.querySelector('.product-card').offsetWidth + 20; // card width + gap
+        scroller.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+    });
+
+    // Scroll Left Button
+    scrollLeftBtn.addEventListener('click', () => {
+        const scrollAmount = scroller.querySelector('.product-card').offsetWidth + 20;
+        scroller.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+    });
+
+    // Listen for scroll events on the scroller to update button states
+    scroller.addEventListener('scroll', updateButtonState);
+
+    // Initial check when the page loads
+    updateButtonState();
+});
+</script>
+</html>

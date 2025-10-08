@@ -1,0 +1,246 @@
+<div class="main-container">
+    <div class="feature-showcase">
+        <div class="feature-list">
+            <h1>
+                Simplify admissions processes and improve enrollment with a seamless experience.
+            </h1>
+            <div class="active-bar"></div>
+            <div class="feature-item active" data-image="https://storage.googleapis.com/msgsndr/8HSyEWT2WgsjqvHRH444/media/68d5181cc80edf0691bb2d73.png">
+                <h3 class="feature-title">Reach and engage families.</h3>
+                <p class="feature-description">
+                    Build relationships with intelligent journeys that deliver the most
+                    relevant messages at a given time. AI-driven personalization
+                    helps you tailor communications.
+                </p>
+                <img src="https://storage.googleapis.com/msgsndr/8HSyEWT2WgsjqvHRH444/media/68d5181cc80edf0691bb2d73.png" class="mobile-feature-image" alt="Reach and engage families">
+            </div>
+            <div class="feature-item" data-image="https://storage.googleapis.com/msgsndr/8HSyEWT2WgsjqvHRH444/media/68d5181c3f54f65d1ab655e7.png">
+                <h3 class="feature-title">Modernize the online experience.</h3>
+                <p class="feature-description">
+                    It's easy to apply and enroll with a flexible experience from
+                    any device. Allow families to start, save for later, and seamlessly
+                    complete applications.
+                </p>
+                <img src="https://storage.googleapis.com/msgsndr/8HSyEWT2WgsjqvHRH444/media/68d5181c3f54f65d1ab655e7.png" class="mobile-feature-image" alt="Modernize the online experience">
+            </div>
+            <div class="feature-item" data-image="https://storage.googleapis.com/msgsndr/8HSyEWT2WgsjqvHRH444/media/68d5181c71c31e4eb87ab190.png">
+                <h3 class="feature-title">Streamline operations.</h3>
+                <p class="feature-description">
+                    Free up staff time by reducing manual processes. AI-ready chatbots
+                    can answer common questions at scale and ensure every family
+                    gets the support they need.
+                </p>
+                <img src="https://storage.googleapis.com/msgsndr/8HSyEWT2WgsjqvHRH444/media/68d5181c71c31e4eb87ab190.png" class="mobile-feature-image" alt="Streamline operations">
+            </div>
+            <div class="feature-item" data-image="https://storage.googleapis.com/msgsndr/8HSyEWT2WgsjqvHRH444/media/68d5181ccaea763edb7f3738.png">
+                <h3 class="feature-title">Unlock enrollment insights.</h3>
+                <p class="feature-description">
+                    Gain a deeper impact. Review progress toward goals with customizable
+                    dashboards and reports. Keep track of key metrics to improve your
+                    strategy year over year.
+                </p>
+                <img src="https://storage.googleapis.com/msgsndr/8HSyEWT2WgsjqvHRH444/media/68d5181ccaea763edb7f3738.png" class="mobile-feature-image" alt="Unlock enrollment insights">
+            </div>
+        </div>
+        <div class="image-container">
+            <img src="https://storage.googleapis.com/msgsndr/8HSyEWT2WgsjqvHRH444/media/68d5181cc80edf0691bb2d73.png" class="feature-image" alt="Feature illustration">
+        </div>
+    </div>
+</div>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    // 1. Find all of the showcase components on the page.
+    const allShowcases = document.querySelectorAll('.feature-showcase');
+
+    // 2. Loop through each component to set it up individually.
+    allShowcases.forEach(showcase => {
+        // 3. Find elements ONLY inside the current component.
+        const featureItems = showcase.querySelectorAll('.feature-item');
+        const activeBar = showcase.querySelector('.active-bar');
+        const featureImage = showcase.querySelector('.feature-image'); // Note: uses a class now!
+
+        // If a component is missing parts, skip it to prevent errors.
+        if (!featureItems.length || !activeBar || !featureImage) {
+            return;
+        }
+
+        // This function now only affects the elements of the current component.
+        function updateActiveState(activeItem) {
+            // Remove 'active' from all items within this component ONLY.
+            featureItems.forEach(item => {
+                item.classList.remove('active');
+            });
+            activeItem.classList.add('active');
+
+            // Move this component's active-bar.
+            activeBar.style.top = `${activeItem.offsetTop}px`;
+            activeBar.style.height = `${activeItem.offsetHeight}px`;
+
+            // Update this component's image.
+            const newImageSrc = activeItem.dataset.image;
+            featureImage.style.opacity = 0;
+            setTimeout(() => {
+                featureImage.src = newImageSrc;
+                featureImage.style.opacity = 1;
+            }, 300);
+        }
+
+        // Add click listeners to the items in this component ONLY.
+        featureItems.forEach(item => {
+            item.addEventListener('click', () => {
+                updateActiveState(item);
+            });
+        });
+
+        // Set the initial active state for this component ONLY.
+        const initialActiveItem = showcase.querySelector('.feature-item.active');
+        if (initialActiveItem) {
+            updateActiveState(initialActiveItem);
+        }
+    });
+});
+</script>
+
+<style>
+/* New container for centering content */
+.main-container {
+    width: 90%;
+    max-width: 1100px;
+    padding: 50px 0;
+    margin: auto; /* Center the container */
+}
+
+/* Main Heading Styling */
+h1 {
+    font-family: "Montserrat", sans-serif;
+    font-weight: bold;
+    font-size: 40px;
+    line-height: 48px;
+    color: #032D60;
+    text-align: left;
+    margin-bottom: 50px;
+}
+
+/* Full-width container for the interactive section */
+.feature-showcase {
+    display: flex;
+    gap: 50px;
+    width: 100%;
+}
+
+/* Left Column - Feature List */
+.feature-list {
+    flex: 1;
+    position: relative; /* Crucial for positioning the active-bar */
+}
+
+.feature-item {
+    padding: 20px 20px 20px 30px; /* Add left padding for the bar */
+    cursor: pointer;
+}
+
+/* Updated Feature Title Styling */
+.feature-title {
+    font-family: "Montserrat", sans-serif;
+    font-size: 20px;
+    line-height: 24px;
+    font-weight: bold; /* Inactive weight */
+    margin: 0;
+    color: #181818;
+    transition: color 0.3s ease, font-weight 0.3s ease;
+}
+
+/* Updated Feature Description Styling */
+.feature-description {
+    font-family: "Lato", sans-serif;
+    max-height: 0;
+    overflow: hidden;
+    margin: 0;
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 400;
+    color: #181818;
+    transition: max-height 0.4s ease-out, margin-top 0.4s ease-out;
+}
+
+/* --- Active State Styling --- */
+.feature-item.active .feature-title {
+    color: #0176D3; /* Active color */
+    font-weight: 700; /* Active weight */
+}
+
+.feature-item.active .feature-description {
+    margin-top: 10px;
+    max-height: 150px; /* Adjust if your text is longer */
+}
+
+/* --- Images Styling --- */
+.mobile-feature-image {
+    display: none;
+}
+
+.image-container {
+    flex: 1.2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ========== CSS FIX: Changed #feature-image to .feature-image ========== */
+.feature-image {
+    max-width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 ;
+    transition: opacity 0.3s ease-in-out;
+}
+
+/* The Moving Blue Bar */
+.active-bar {
+    position: absolute;
+    left: 0;
+    top: 0; 
+    width: 5px;
+    background-color: #0176D3;
+    border-radius: 3px;
+    transition: top 0.4s ease-in-out, height 0.4s ease-in-out;
+}
+
+/* === Responsive adjustments for smaller screens === */
+@media (max-width: 768px) {
+    .feature-showcase {
+        flex-direction: column-reverse; /* Put text above image */
+    }
+    h1 {
+        font-size: 32px;
+        line-height: 40px;
+    }
+    .feature-item{
+        border-bottom: 1px solid rgb(226, 226, 226);
+    }
+    .image-container {
+        display: none;
+    }
+    .active-bar {
+        background-color: transparent; /* Hides bar on mobile */
+    }
+    .mobile-feature-image {
+        display: block; /* Make it visible in the document flow */
+        width: 100%;
+        border-radius: 8px;
+        box-shadow: 0;
+        max-height: 0;
+        overflow: hidden;
+        margin-top: 0;
+        transition: max-height 0.2s ease-out, margin-top 0.2s ease-out;
+    }
+    .feature-item {
+        padding: 20px 10px; /* Adjust padding for mobile */
+    }
+    .feature-item.active .mobile-feature-image {
+        margin-top: 10px;
+        max-height: 300px; /* Set a height large enough for the image */
+    }
+}
+</style>

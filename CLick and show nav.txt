@@ -1,0 +1,128 @@
+so have four section with two different class 
+
+1st Section: section-all & tabbed-content
+
+2nd Section: section-exhaust & tabbed-content
+
+3rd Section: section-intake & tabbed-content
+
+4th Section: section-gable & tabbed-content
+
+Adding this common tabbed-content class allows the code to control all the sections more reliably.
+
+FOR THE CODE BELLOW 
+
+<div class="custom-tabs-container">
+  <nav class="custom-nav">
+    <ul>
+      <li><a href="#" data-target=".section-all" class="nav-link active">All Products</a></li>
+      <li><a href="#" data-target=".section-exhaust" class="nav-link">Attic Exhaust Vents & Accessories</a></li>
+      <li><a href="#" data-target=".section-intake" class="nav-link">Attic Intake Vents</a></li>
+      <li><a href="#" data-target=".section-gable" class="nav-link">Gable Wall & Circular Louvers</a></li>
+    </ul>
+  </nav>
+</div>
+
+
+<style>
+  /* --- Hide all sections with the common class by default --- */
+  .tabbed-content {
+    display: none;
+  }
+
+  /* --- A new class to SHOW the active section --- */
+  .tabbed-content.is-visible {
+    display: block;
+    animation: fadeIn 0.5s ease-in-out;
+  }
+
+  /* --- Navigation Bar Styling (Same as before) --- */
+  .custom-tabs-container { padding: 0; margin: 0; }
+  .custom-nav {
+    background-color: #f0f0f0;
+    border: 1px solid #ddd;
+    border-radius: 5px 5px 0 0;
+  }
+  .custom-nav ul {
+    list-style: none; margin: 0 !important; padding: 0 !important;
+    display: flex; align-items: stretch; position: relative;
+    overflow-x: auto; -ms-overflow-style: none; scrollbar-width: none;
+  }
+  .custom-nav ul::-webkit-scrollbar { display: none; }
+  .custom-nav li { margin: 0 !important; padding: 0 !important; }
+  .custom-nav .nav-link {
+    display: block; padding: 15px 25px; text-decoration: none !important;
+    color: #333 !important; font-weight: 500; font-size: 16px;
+    border-right: 1px solid #ddd; white-space: nowrap; position: relative;
+    transition: all 0.3s ease;
+  }
+  .custom-nav li:last-child .nav-link { border-right: none; }
+  
+  /* --- Active Tab Styling --- */
+  .custom-nav .nav-link.active {
+    background-color: #fff !important;
+    color: #d9232a !important;
+  }
+  .custom-nav .nav-link.active::after {
+    content: ''; position: absolute; bottom: 0; left: 0;
+    width: 100%; height: 3px; background-color: #d9232a;
+  }
+
+  /* --- Animation --- */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* --- Mobile Adjustments --- */
+  @media (max-width: 768px) {
+    .custom-nav ul { flex-direction: column; }
+    .custom-nav .nav-link { border-right: none; border-bottom: 1px solid #ddd; }
+    .custom-nav li:last-child .nav-link { border-bottom: none; }
+  }
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const navLinks = document.querySelectorAll('.custom-nav .nav-link');
+  const contentPanes = document.querySelectorAll('.tabbed-content');
+
+  function switchTab(clickedLink) {
+    // 1. Deactivate all navigation links
+    navLinks.forEach(link => link.classList.remove('active'));
+
+    // 2. Hide all content sections by removing the .is-visible class
+    contentPanes.forEach(pane => pane.classList.remove('is-visible'));
+
+    // 3. Activate the link that was clicked
+    clickedLink.classList.add('active');
+
+    // 4. Find the target section using the 'data-target' attribute
+    const targetClass = clickedLink.getAttribute('data-target');
+    const targetContent = document.querySelector(targetClass);
+    
+    // 5. Show the target section by ADDING the .is-visible class
+    if (targetContent) {
+      targetContent.classList.add('is-visible');
+    }
+  }
+
+  // Set the initial state when the page loads
+  // This will automatically show the first section
+  const initialActiveLink = document.querySelector('.custom-nav .nav-link.active');
+  if (initialActiveLink) {
+    switchTab(initialActiveLink);
+  }
+
+  // Add click listeners to all navigation links
+  navLinks.forEach(link => {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      if (!this.classList.contains('active')) {
+        switchTab(this);
+      }
+    });
+  });
+});
+</script>
+
